@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour Cake | Artisanal Luxury Cakes & Patisserie</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for Luxury Headings & Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#0a0a0a',
+                        charcoal: '#141414',
+                        crimson: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        },
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0a0a0a] text-gray-100 font-sans antialiased selection:bg-red-700 selection:text-white overflow-x-hidden">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-red-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-600 to-red-950 border border-red-500/40 flex items-center justify-center shadow-lg shadow-red-900/40 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-crown text-amber-400 text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-wider text-white block leading-none">GLAMOUR <span class="text-red-600">CAKE</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.28em] text-gray-400 block mt-1">Haute Patisserie • Sri Lanka</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-gray-300 hover:text-red-500 transition-colors">Home</a>
+                    <a href="#collection" class="text-sm font-medium text-gray-300 hover:text-red-500 transition-colors">Cake Collection</a>
+                    <a href="#about" class="text-sm font-medium text-gray-300 hover:text-red-500 transition-colors">Our Craft</a>
+                    <a href="#custom-order" class="text-sm font-medium text-gray-300 hover:text-red-500 transition-colors">Custom Orders</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-red-500 transition-colors">Contact</a>
+                </div>
+
+                <!-- Right Actions: cPanel Button + Mobile Menu -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openAdminModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 hover:bg-red-950/60 border border-red-700/50 text-xs sm:text-sm font-semibold text-red-400 hover:text-white transition-all shadow-md shadow-red-950/30">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Owner cPanel</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-gray-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#111111] border-b border-red-900/30 px-4 pt-3 pb-5 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-200 hover:bg-red-950/40 hover:text-red-400">Home</a>
+            <a href="#collection" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-200 hover:bg-red-950/40 hover:text-red-400">Cake Collection</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-200 hover:bg-red-950/40 hover:text-red-400">Our Craft</a>
+            <a href="#custom-order" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-200 hover:bg-red-950/40 hover:text-red-400">Custom Orders</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-200 hover:bg-red-950/40 hover:text-red-400">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Ambient Radial Crimson Glow -->
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-red-800/20 blur-[140px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-950/60 border border-red-700/40 text-red-400 text-xs font-semibold uppercase tracking-widest mb-6">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                        Bespoke Cake Studio • Islandwide Delivery
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.15] mb-6">
+                        Indulge in Pure <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-red-600 to-amber-400">Velvet & Glamour</span>
+                    </h1>
+                    <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Handcrafted luxury cakes baked fresh to order using Belgian couverture chocolate, Ceylon spices, and velvety buttercreams. Designed to make your weddings, birthdays, and celebrations unforgettable.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#collection" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-semibold shadow-xl shadow-red-900/40 transition-all text-center flex items-center justify-center gap-2">
+                            <span>Explore Cake Menu</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#custom-order" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 hover:border-red-600/60 text-gray-200 font-semibold transition-all text-center">
+                            Request Custom Cake
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-neutral-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-white">100%</p>
+                            <p class="text-xs text-gray-400 mt-1">Freshly Baked Daily</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-red-500">500+</p>
+                            <p class="text-xs text-gray-400 mt-1">Luxury Events Served</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-amber-400">4.9 ★</p>
+                            <p class="text-xs text-gray-400 mt-1">Client Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl p-3 bg-gradient-to-b from-red-800/30 via-neutral-900 to-black border border-red-800/40 shadow-2xl shadow-red-950/50">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-neutral-950">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" 
+                                 onerror="this.src='https://placehold.co/800x1000/1a0505/ef4444?text=Glamour+Signature+Cake'"
+                                 alt="Signature Royal Crimson Chocolate Cake" 
+                                 class="w-full h-full object-cover object-center">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+                            
+                            <!-- Floating Badge on Hero Cake -->
+                            <div class="absolute top-4 right-4 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-amber-400/40 text-amber-400 text-xs font-semibold">
+                                <i class="fa-solid fa-fire mr-1 text-red-500"></i> Chef's Masterpiece
+                            </div>
+
+                            <div class="absolute bottom-5 left-5 right-5 p-5 rounded-2xl bg-black/80 backdrop-blur-md border border-red-900/40">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-wider text-red-400 font-semibold">Signature Edition</span>
+                                        <h3 class="font-serif text-xl font-bold text-white">Royal Velvet Noir</h3>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs text-gray-400 block">Starting at</span>
+                                        <span class="text-lg font-bold text-amber-400">Rs. 6,800</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cake Varieties & Sales Showcase Section -->
+    <section id="collection" class="py-20 bg-[#0e0e0e] border-t border-neutral-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-red-500 text-xs font-bold uppercase tracking-[0.25em] block mb-2">Our Curated Menu</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Signature Cake Varieties</h2>
+                </div>
+                <p class="text-gray-400 text-sm max-w-md">
+                    Browse our artisanal collection priced in Sri Lankan Rupees (LKR). Want to update prices or upload new cake photos? Use the <button onclick="openAdminModal()" class="text-red-400 underline hover:text-red-300 font-medium">Owner cPanel</button>.
+                </p>
+            </div>
+
+            <!-- Category Filter Pills & Search -->
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-10">
+                <div id="category-filters" class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterCategory('All')" data-cat="All" class="cat-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-900/40 transition-all">All Cakes</button>
+                    <button onclick="filterCategory('Signature')" data-cat="Signature" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-medium bg-neutral-900 text-gray-300 hover:bg-neutral-800 border border-neutral-800 transition-all">Signature</button>
+                    <button onclick="filterCategory('Birthday')" data-cat="Birthday" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-medium bg-neutral-900 text-gray-300 hover:bg-neutral-800 border border-neutral-800 transition-all">Birthday</button>
+                    <button onclick="filterCategory('Wedding')" data-cat="Wedding" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-medium bg-neutral-900 text-gray-300 hover:bg-neutral-800 border border-neutral-800 transition-all">Wedding</button>
+                    <button onclick="filterCategory('Cupcakes')" data-cat="Cupcakes" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-medium bg-neutral-900 text-gray-300 hover:bg-neutral-800 border border-neutral-800 transition-all">Cupcakes & Desserts</button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full lg:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
+                    <input type="text" id="cake-search" oninput="renderCakes()" placeholder="Search cake flavor..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-gray-200 placeholder-gray-500">
+                </div>
+            </div>
+
+            <!-- Dynamic Cake Grid -->
+            <div id="cake-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty State (hidden unless no search results) -->
+            <div id="empty-state" class="hidden text-center py-16 bg-neutral-950/60 rounded-3xl border border-neutral-800">
+                <i class="fa-solid fa-cake-candles text-4xl text-red-700 mb-3"></i>
+                <h3 class="text-xl font-serif font-bold text-white">No cakes found</h3>
+                <p class="text-gray-400 text-sm mt-1">Try changing the category filter or add new cakes via the Owner cPanel.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Craft & Quality Section -->
+    <section id="about" class="py-20 bg-[#0a0a0a] border-t border-neutral-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-red-500 text-xs font-bold uppercase tracking-[0.25em] block mb-2">Why Glamour Cake</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Crafted with Passion & Precision</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-3xl bg-gradient-to-b from-neutral-900/90 to-neutral-950 border border-neutral-800 hover:border-red-800/60 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-red-950/70 border border-red-700/40 flex items-center justify-center text-red-500 text-2xl mb-6">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Premium Imported Ingredients</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        We use pure dairy butter, rich dark cocoa, Madagascan vanilla beans, and fresh seasonal fruits—never artificial premixes.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-gradient-to-b from-neutral-900/90 to-neutral-950 border border-neutral-800 hover:border-red-800/60 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-red-950/70 border border-red-700/40 flex items-center justify-center text-amber-400 text-2xl mb-6">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Bespoke Artistic Designs</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        From dramatic crimson-and-black luxury tiers to delicate floral sugarcraft, every cake is custom-styled to match your event theme.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-gradient-to-b from-neutral-900/90 to-neutral-950 border border-neutral-800 hover:border-red-800/60 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-red-950/70 border border-red-700/40 flex items-center justify-center text-red-500 text-2xl mb-6">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-3">Chilled Safe Delivery</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Dedicated temperature-controlled delivery across Colombo, Galle, Kandy, and surrounding suburbs ensuring flawless arrival.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Cake Inquiry Section -->
+    <section id="custom-order" class="py-20 bg-[#0e0e0e] border-t border-neutral-900">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-br from-neutral-900 via-[#140707] to-black border border-red-900/40 p-8 sm:p-12 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="text-red-500 text-xs font-bold uppercase tracking-widest block mb-2">Bespoke Studio</span>
+                        <h2 class="font-serif text-3xl font-bold text-white mb-4">Design Your Dream Cake</h2>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Planning a wedding, milestone birthday, or corporate gala? Tell us your preferred weight, flavor, and event date for a personalized LKR quotation.
+                        </p>
+                        <div class="space-y-3 text-sm text-gray-300">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-check-circle text-red-500"></i>
+                                <span>Available in 1kg, 1.5kg, 2kg & Multi-tier</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-check-circle text-red-500"></i>
+                                <span>Eggless & Sugar-conscious options available</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-check-circle text-red-500"></i>
+                                <span>Complimentary custom acrylic cake topper</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleCustomInquiry(event)" class="lg:col-span-7 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1.5">Your Name</label>
+                                <input type="text" required placeholder="e.g. Kasun Perera" class="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1.5">WhatsApp / Phone Number</label>
+                                <input type="tel" required placeholder="e.g. 077 123 4567" class="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-white">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1.5">Occasion / Type</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-white">
+                                    <option>Birthday Celebration</option>
+                                    <option>Luxury Wedding Structure</option>
+                                    <option>Anniversary / Engagement</option>
+                                    <option>Corporate Event</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1.5">Event Date</label>
+                                <input type="date" required class="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1.5">Flavor & Design Notes</label>
+                            <textarea rows="3" required placeholder="Describe your cake idea, weight (e.g., 2kg Red Velvet), or theme colors..." class="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-white"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-semibold shadow-lg shadow-red-900/40 transition-all">
+                            Send Custom Cake Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-[#070707] border-t border-neutral-900 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-neutral-900">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-red-700 flex items-center justify-center text-amber-300">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-white">GLAMOUR <span class="text-red-600">CAKE</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Elevating Sri Lankan celebrations with luxury artisanal cakes, velvet textures, and unforgettable flavor profiles.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-white mb-4">Studio & Hours</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><i class="fa-solid fa-location-dot text-red-500 w-5"></i> No. 42, Galle Road, Colombo / Southern Studio</li>
+                        <li><i class="fa-solid fa-clock text-red-500 w-5"></i> Mon - Sun: 8:30 AM – 8:30 PM</li>
+                        <li><i class="fa-solid fa-phone text-red-500 w-5"></i> +94 77 890 4321</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-white mb-4">Connect With Us</h4>
+                    <div class="flex items-center gap-3 mb-4">
+                        <a href="#contact" onclick="showToast('Opening Glamour Cake Instagram!', 'info')" class="w-10 h-10 rounded-xl bg-neutral-900 hover:bg-red-600 flex items-center justify-center text-gray-300 hover:text-white transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#contact" onclick="showToast('Opening Glamour Cake Facebook!', 'info')" class="w-10 h-10 rounded-xl bg-neutral-900 hover:bg-red-600 flex items-center justify-center text-gray-300 hover:text-white transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#contact" onclick="showToast('Connecting to WhatsApp Business!', 'info')" class="w-10 h-10 rounded-xl bg-neutral-900 hover:bg-emerald-600 flex items-center justify-center text-gray-300 hover:text-white transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <p class="text-xs text-gray-500">All prices listed in Sri Lankan Rupees (LKR).</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>© 2026 Glamour Cake Sri Lanka. All rights reserved.</p>
+                <button onclick="openAdminModal()" class="text-gray-400 hover:text-red-400 transition-colors">
+                    <i class="fa-solid fa-lock mr-1"></i> Store Owner cPanel Login
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- CUSTOMER QUICK ORDER MODAL -->
+    <!-- ===================================================================== -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-[#121212] border border-red-800/50 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeOrderModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-neutral-900 hover:bg-red-900/50 text-gray-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-xs font-bold uppercase tracking-widest text-red-500">Express Order</span>
+            <h3 id="order-cake-title" class="font-serif text-2xl font-bold text-white mt-1">Cake Name</h3>
+            <p id="order-cake-price" class="text-amber-400 font-bold text-lg mt-1 mb-5">Rs. 0</p>
+
+            <form onsubmit="submitCustomerOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Select Weight / Quantity</label>
+                    <select id="order-weight" onchange="updateOrderTotal()" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-800 text-sm text-white focus:border-red-600 focus:outline-none">
+                        <option value="1">Standard (1 kg / 1 Box)</option>
+                        <option value="1.5">Large (1.5 kg)</option>
+                        <option value="2">Party Size (2 kg)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Cake Writing / Message (Optional)</label>
+                    <input type="text" id="order-message" placeholder="e.g. Happy Birthday Amaya!" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-800 text-sm text-white focus:border-red-600 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Your Name</label>
+                        <input type="text" required placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-800 text-sm text-white focus:border-red-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Phone Number</label>
+                        <input type="tel" required placeholder="07X XXX XXXX" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-800 text-sm text-white focus:border-red-600 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Delivery City / Address</label>
+                    <input type="text" required placeholder="e.g. Nugegoda / Galle / Pickup" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-800 text-sm text-white focus:border-red-600 focus:outline-none">
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-semibold shadow-lg shadow-red-900/40 transition-all">
+                        Confirm Order (<span id="order-final-price">Rs. 0</span>)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- OWNER cPANEL MODAL (ADD / EDIT / DELETE CAKES & LOCAL FILE UPLOAD) -->
+    <!-- ===================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md overflow-y-auto">
+        <div class="bg-[#111111] border border-red-700/50 rounded-3xl max-w-5xl w-full my-auto shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            
+            <!-- cPanel Top Header -->
+            <div class="px-6 py-4 bg-gradient-to-r from-red-950 via-[#1a0808] to-neutral-950 border-b border-red-800/40 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-white">Glamour Cake — Owner cPanel</h3>
+                        <p class="text-xs text-red-300">Manage Cake Varieties, LKR Pricing & Local Photo Uploads</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-black/60 hover:bg-red-700 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- PIN Lock Screen (Quick 1-click unlock or PIN 1234) -->
+            <div id="admin-lock-screen" class="p-8 sm:p-12 text-center max-w-md mx-auto">
+                <div class="w-16 h-16 rounded-2xl bg-red-950/80 border border-red-600/40 flex items-center justify-center text-red-500 text-2xl mx-auto mb-4">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h4 class="font-serif text-2xl font-bold text-white mb-2">Owner Authentication</h4>
+                <p class="text-gray-400 text-sm mb-6">Enter your cPanel PIN to add cakes, change prices (LKR), or browse & upload new cake photos.</p>
+                
+                <div class="flex gap-2 justify-center mb-4">
+                    <input type="password" id="admin-pin-input" maxlength="6" value="1234" placeholder="PIN (1234)" class="w-40 text-center tracking-[0.4em] font-bold px-4 py-3 rounded-xl bg-black border border-neutral-700 focus:border-red-500 focus:outline-none text-white text-lg">
+                    <button onclick="verifyAdminPin()" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold transition-all">
+                        Unlock
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500">Default Demo PIN: <span class="text-amber-400 font-mono">1234</span> (Pre-filled for quick preview)</p>
+            </div>
+
+            <!-- cPanel Main Dashboard (Hidden until unlocked) -->
+            <div id="admin-dashboard" class="hidden flex-1 overflow-y-auto p-6 space-y-8">
+                
+                <!-- Add / Edit Cake Form Card -->
+                <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <h4 id="form-mode-title" class="font-serif text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-circle-plus text-red-500"></i>
+                            <span>Add New Cake Variety</span>
+                        </h4>
+                        <button type="button" id="cancel-edit-btn" onclick="resetCakeForm()" class="hidden text-xs px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-gray-300">
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <form id="cpanel-cake-form" onsubmit="saveCakeItem(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <input type="hidden" id="edit-cake-id" value="">
+
+                        <!-- Left Column: Local Image File Browse & Preview -->
+                        <div class="lg:col-span-4 flex flex-col">
+                            <label class="block text-xs font-semibold text-gray-300 mb-2">Cake Photo (Browse from Device)</label>
+                            
+                            <div onclick="document.getElementById('cake-image-file').click()" class="relative group cursor-pointer rounded-2xl border-2 border-dashed border-red-800/60 hover:border-red-500 bg-black/80 aspect-[4/3] overflow-hidden flex flex-col items-center justify-center transition-all">
+                                <img id="image-preview" src="" alt="Cake Preview" class="hidden w-full h-full object-cover">
+                                
+                                <div id="upload-placeholder" class="text-center p-4">
+                                    <div class="w-12 h-12 rounded-full bg-red-950/80 text-red-400 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+                                    </div>
+                                    <p class="text-xs font-semibold text-gray-200">Click to Browse Image</p>
+                                    <p class="text-[11px] text-gray-500 mt-1">JPG, PNG, WEBP from Phone/PC</p>
+                                </div>
+
+                                <!-- Hover overlay when image exists -->
+                                <div id="change-photo-overlay" class="hidden absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                                    <span class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold">
+                                        <i class="fa-solid fa-camera mr-1"></i> Change Photo
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Hidden File Input (No URL required!) -->
+                            <input type="file" id="cake-image-file" accept="image/*" onchange="handleImageFileUpload(event)" class="hidden">
+                            <span id="file-name-label" class="text-[11px] text-gray-400 mt-2 truncate text-center">No file selected yet</span>
+                        </div>
+
+                        <!-- Right Column: Cake Details & LKR Price -->
+                        <div class="lg:col-span-8 space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-1">Cake Name *</label>
+                                    <input type="text" id="cake-name-input" required placeholder="e.g. Crimson Velvet Truffle" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-1">Price in LKR (Rs.) *</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-400">Rs.</span>
+                                        <input type="number" id="cake-price-input" required min="100" step="50" placeholder="5500" class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-black border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-white font-semibold">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-1">Category *</label>
+                                    <select id="cake-category-input" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-white">
+                                        <option value="Signature">Signature</option>
+                                        <option value="Birthday">Birthday</option>
+                                        <option value="Wedding">Wedding</option>
+                                        <option value="Cupcakes">Cupcakes</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-1">Badge Tag (Optional)</label>
+                                    <input type="text" id="cake-badge-input" placeholder="e.g. Best Seller / New / 1kg" class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-white">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Flavor & Ingredients Description *</label>
+                                <textarea id="cake-desc-input" rows="2" required placeholder="Describe layers, frosting, and special toppings..." class="w-full px-4 py-2.5 rounded-xl bg-black border border-neutral-800 focus:border-red-600 focus:outline-none text-sm text-white"></textarea>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                                <button type="button" onclick="resetDefaultCatalog()" class="text-xs text-gray-500 hover:text-red-400 underline">
+                                    Restore Default Sample Cakes
+                                </button>
+                                <button type="submit" id="save-cake-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white text-sm font-semibold shadow-lg shadow-red-900/40 transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    <span>Save Cake to Website</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Existing Cakes Inventory Table/List -->
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-serif text-lg font-bold text-white">Current Live Cakes (<span id="admin-cake-count">0</span>)</h4>
+                        <span class="text-xs text-gray-400">Click Edit to swap image or update LKR price</span>
+                    </div>
+
+                    <div id="admin-cake-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <!-- ===================================================================== -->
+    <script>
+        // Storage Key for Persistence
+        const STORAGE_KEY = 'glamour_cake_catalog_v1';
+
+        // Default Pre-populated Luxury Cakes (in LKR)
+        const DEFAULT_CAKES = [
+            {
+                id: 'cake-1',
+                name: 'Crimson Velvet Royale',
+                category: 'Signature',
+                price: 6800,
+                badge: 'Best Seller',
+                description: 'Three velvety layers of deep crimson cocoa sponge paired with silky Madagascan vanilla cream cheese frosting and ruby chocolate shards.',
+                image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'cake-2',
+                name: 'Dark Noir Belgian Ganache',
+                category: 'Birthday',
+                price: 7500,
+                badge: 'Rich Chocolate',
+                description: 'Intense 70% dark Belgian chocolate fudge cake glazed in mirror-shine obsidian ganache and crowned with 24k edible gold leaf.',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'cake-3',
+                name: 'Scarlet Rose Wedding Tier',
+                category: 'Wedding',
+                price: 24500,
+                badge: '2-Tier Luxury',
+                description: 'Elegant two-tier artisanal wedding centerpiece finished in smooth ivory Swiss meringue buttercream adorned with fresh crimson roses.',
+                image: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'cake-4',
+                name: 'Black Forest Berry Crown',
+                category: 'Birthday',
+                price: 6200,
+                badge: '1kg Fresh',
+                description: 'Moist dark chocolate sponge soaked in cherry reduction, layered with whipped mascarpone cream, dark cherries, and chocolate curls.',
+                image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'cake-5',
+                name: 'Glamour Velvet Cupcake Box (6 Pcs)',
+                category: 'Cupcakes',
+                price: 3200,
+                badge: 'Box of 6',
+                description: 'Assorted luxury red velvet and dark espresso fudge cupcakes topped with swirled crimson buttercream and golden pearls.',
+                image: 'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'cake-6',
+                name: 'Salted Caramel & Hazelnut Praline',
+                category: 'Signature',
+                price: 7200,
+                badge: 'Chef Special',
+                description: 'Roasted hazelnut sponge layered with house-made burnt amber salted caramel, crunchy praline, and silky chocolate mousse.',
+                image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // Application State
+        let cakes = [];
+        let currentCategory = 'All';
+        let uploadedImageBase64 = '';
+        let activeOrderCake = null;
+        let isAdminUnlocked = false;
+
+        // Initialize on Window Load
+        window.onload = function () {
+            loadCakesFromStorage();
+            renderCakes();
+            renderAdminList();
+        };
+
+        // Load cakes from localStorage or fallback to DEFAULT_CAKES
+        function loadCakesFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    cakes = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_CAKES];
+                } else {
+                    cakes = [...DEFAULT_CAKES];
+                    saveCakesToStorage();
+                }
+            } catch (e) {
+                console.error('Storage load error:', e);
+                cakes = [...DEFAULT_CAKES];
+            }
+        }
+
+        // Save cakes to localStorage
+        function saveCakesToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cakes));
+            } catch (e) {
+                showToast('Storage full! Try uploading a slightly smaller image file.', 'error');
+            }
+        }
+
+        // Format number as Sri Lankan Rupees (LKR)
+        function formatLKR(amount) {
+            return 'Rs. ' + Number(amount).toLocaleString('en-LK');
+        }
+
+        // Filter by Category
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-red-600 text-white shadow-lg shadow-red-900/40 transition-all';
+                } else {
+                    btn.className = 'cat-btn px-5 py-2.5 rounded-xl text-sm font-medium bg-neutral-900 text-gray-300 hover:bg-neutral-800 border border-neutral-800 transition-all';
+                }
+            });
+            renderCakes();
+        }
+
+        // Render Main Website Cake Grid
+        function renderCakes() {
+            const grid = document.getElementById('cake-grid');
+            const emptyState = document.getElementById('empty-state');
+            const searchQuery = (document.getElementById('cake-search')?.value || '').toLowerCase().trim();
+
+            const filtered = cakes.filter(cake => {
+                const matchesCategory = currentCategory === 'All' || cake.category === currentCategory;
+                const matchesSearch = cake.name.toLowerCase().includes(searchQuery) || 
+                                      cake.description.toLowerCase().includes(searchQuery) ||
+                                      cake.category.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(cake => `
+                <div class="group rounded-3xl bg-[#121212] border border-neutral-800/90 hover:border-red-700/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-black/60">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative aspect-[4/3] bg-neutral-950 overflow-hidden">
+                            <img src="${cake.image}" 
+                                 onerror="this.src='https://placehold.co/600x450/180606/ef4444?text=${encodeURIComponent(cake.name)}'" 
+                                 alt="${cake.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-black/30"></div>
+                            
+                            <!-- Category Tag -->
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-neutral-700 text-[11px] font-semibold text-gray-200">
+                                ${cake.category}
+                            </span>
+
+                            <!-- Optional Highlight Badge -->
+                            ${cake.badge ? `
+                                <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-red-600/90 text-white text-[11px] font-bold shadow-md">
+                                    ${cake.badge}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- Cake Details -->
+                        <div class="p-6 pb-4">
+                            <h3 class="font-serif text-xl font-bold text-white group-hover:text-red-400 transition-colors">${cake.name}</h3>
+                            <p class="text-gray-400 text-sm mt-2 line-clamp-2 leading-relaxed">${cake.description}</p>
+                        </div>
+                    </div>
+
+                    <!-- Price (LKR) & Order CTA -->
+                    <div class="px-6 pb-6 pt-3 border-t border-neutral-800/70 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-gray-500 block">Price (LKR)</span>
+                            <span class="text-xl font-extrabold text-amber-400">${formatLKR(cake.price)}</span>
+                        </div>
+                        <button onclick="openOrderModal('${cake.id}')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-red-950/50 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Order Now</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // OWNER cPANEL & DIRECT LOCAL IMAGE FILE UPLOAD LOGIC
+        // =====================================================================
+
+        function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderAdminList();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function verifyAdminPin() {
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === '1234' || pin === '0000') {
+                isAdminUnlocked = true;
+                document.getElementById('admin-lock-screen').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                showToast('Welcome to Glamour Cake cPanel!', 'success');
+                renderAdminList();
+            } else {
+                showToast('Invalid PIN. Use 1234 to unlock cPanel.', 'error');
+            }
+        }
+
+        // Handle Local File Upload & Resize/Compress for smooth LocalStorage saving
+        function handleImageFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Please select a valid image file (JPG, PNG, WEBP).', 'error');
+                return;
+            }
+
+            document.getElementById('file-name-label').textContent = file.name;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    // Resize image cleanly via offscreen canvas so high-res phone photos don't exceed localStorage limits
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 900;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > MAX_WIDTH) {
+                        height = Math.round((height * MAX_WIDTH) / width);
+                        width = MAX_WIDTH;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // Convert to compressed JPEG Data URL
+                    uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.82);
+                    setPreviewImage(uploadedImageBase64);
+                    showToast('Cake photo loaded from device!', 'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setPreviewImage(src) {
+            const preview = document.getElementById('image-preview');
+            const placeholder = document.getElementById('upload-placeholder');
+            const overlay = document.getElementById('change-photo-overlay');
+
+            if (src) {
+                preview.src = src;
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                overlay.classList.remove('hidden');
+            } else {
+                preview.src = '';
+                preview.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Save New or Updated Cake Item
+        function saveCakeItem(event) {
+            event.preventDefault();
+
+            const editId = document.getElementById('edit-cake-id').value;
+            const name = document.getElementById('cake-name-input').value.trim();
+            const price = parseFloat(document.getElementById('cake-price-input').value);
+            const category = document.getElementById('cake-category-input').value;
+            const badge = document.getElementById('cake-badge-input').value.trim();
+            const description = document.getElementById('cake-desc-input').value.trim();
+
+            if (!name || isNaN(price) || price <= 0) {
+                showToast('Please enter a valid cake name and LKR price.', 'error');
+                return;
+            }
+
+            if (editId) {
+                // Update existing cake
+                const index = cakes.findIndex(c => c.id === editId);
+                if (index !== -1) {
+                    cakes[index] = {
+                        ...cakes[index],
+                        name,
+                        price,
+                        category,
+                        badge,
+                        description,
+                        image: uploadedImageBase64 || cakes[index].image
+                    };
+                    showToast(`Updated "${name}" (${formatLKR(price)})!`, 'success');
+                }
+            } else {
+                // Create new cake (use fallback image if user didn't pick a file yet)
+                const finalImage = uploadedImageBase64 || `https://placehold.co/800x600/1c0707/ef4444?text=${encodeURIComponent(name)}`;
+                const newCake = {
+                    id: 'cake-' + Date.now(),
+                    name,
+                    price,
+                    category,
+                    badge,
+                    description,
+                    image: finalImage
+                };
+                cakes.unshift(newCake);
+                showToast(`Added "${name}" to Glamour Cake menu!`, 'success');
+            }
+
+            saveCakesToStorage();
+            renderCakes();
+            renderAdminList();
+            resetCakeForm();
+        }
+
+        // Load Cake into cPanel Form for Editing
+        function editCakeItem(id) {
+            const cake = cakes.find(c => c.id === id);
+            if (!cake) return;
+
+            document.getElementById('edit-cake-id').value = cake.id;
+            document.getElementById('cake-name-input').value = cake.name;
+            document.getElementById('cake-price-input').value = cake.price;
+            document.getElementById('cake-category-input').value = cake.category;
+            document.getElementById('cake-badge-input').value = cake.badge || '';
+            document.getElementById('cake-desc-input').value = cake.description;
+
+            uploadedImageBase64 = cake.image;
+            setPreviewImage(cake.image);
+            document.getElementById('file-name-label').textContent = 'Current cake image loaded (click above to change)';
+
+            document.getElementById('form-mode-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-400"></i> <span>Editing: ${cake.name}</span>`;
+            document.getElementById('save-cake-btn').innerHTML = `<i class="fa-solid fa-check"></i> <span>Update Cake</span>`;
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+            // Scroll cPanel smoothly to top form
+            document.getElementById('admin-dashboard').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Delete Cake Item
+        function deleteCakeItem(id) {
+            const cake = cakes.find(c => c.id === id);
+            if (!cake) return;
+
+            cakes = cakes.filter(c => c.id !== id);
+            saveCakesToStorage();
+            renderCakes();
+            renderAdminList();
+            if (document.getElementById('edit-cake-id').value === id) {
+                resetCakeForm();
+            }
+            showToast(`Removed "${cake.name}" from menu.`, 'info');
+        }
+
+        // Reset cPanel Form
+        function resetCakeForm() {
+            document.getElementById('cpanel-cake-form').reset();
+            document.getElementById('edit-cake-id').value = '';
+            uploadedImageBase64 = '';
+            setPreviewImage('');
+            document.getElementById('file-name-label').textContent = 'No file selected yet';
+            document.getElementById('form-mode-title').innerHTML = `<i class="fa-solid fa-circle-plus text-red-500"></i> <span>Add New Cake Variety</span>`;
+            document.getElementById('save-cake-btn').innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>Save Cake to Website</span>`;
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        }
+
+        // Restore Default Sample Cakes
+        function resetDefaultCatalog() {
+            cakes = [...DEFAULT_CAKES];
+            saveCakesToStorage();
+            renderCakes();
+            renderAdminList();
+            resetCakeForm();
+            showToast('Default Glamour Cake collection restored!', 'success');
+        }
+
+        // Render Admin Cake Inventory List
+        function renderAdminList() {
+            const listEl = document.getElementById('admin-cake-list');
+            const countEl = document.getElementById('admin-cake-count');
+            if (!listEl) return;
+
+            countEl.textContent = cakes.length;
+            listEl.innerHTML = cakes.map(cake => `
+                <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-neutral-950 border border-neutral-800 hover:border-red-800/50 transition-all">
+                    <img src="${cake.image}" onerror="this.src='https://placehold.co/150x150/1a0505/ef4444?text=Cake'" alt="${cake.name}" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-black">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-red-950 text-red-400">${cake.category}</span>
+                            ${cake.badge ? `<span class="text-[10px] text-gray-400 truncate">• ${cake.badge}</span>` : ''}
+                        </div>
+                        <h5 class="font-serif font-bold text-white text-base truncate mt-1">${cake.name}</h5>
+                        <p class="text-amber-400 font-bold text-sm">${formatLKR(cake.price)}</p>
+                    </div>
+                    <div class="flex flex-col gap-2 shrink-0">
+                        <button onclick="editCakeItem('${cake.id}')" class="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-amber-600 text-gray-200 hover:text-white text-xs font-semibold transition-colors">
+                            <i class="fa-solid fa-pen mr-1"></i> Edit
+                        </button>
+                        <button onclick="deleteCakeItem('${cake.id}')" class="px-3 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-600 text-red-300 hover:text-white text-xs font-semibold transition-colors">
+                            <i class="fa-solid fa-trash mr-1"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // CUSTOMER ORDER MODAL & UI HELPERS
+        // =====================================================================
+
+        function openOrderModal(cakeId) {
+            const cake = cakes.find(c => c.id === cakeId);
+            if (!cake) return;
+
+            activeOrderCake = cake;
+            document.getElementById('order-cake-title').textContent = cake.name;
+            document.getElementById('order-cake-price').textContent = formatLKR(cake.price) + ' (Base 1kg)';
+            document.getElementById('order-weight').value = '1';
+            updateOrderTotal();
+
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeOrderCake = null;
+        }
+
+        function updateOrderTotal() {
+            if (!activeOrderCake) return;
+            const multiplier = parseFloat(document.getElementById('order-weight').value) || 1;
+            const total = Math.round(activeOrderCake.price * multiplier);
+            document.getElementById('order-final-price').textContent = formatLKR(total);
+        }
+
+        function submitCustomerOrder(event) {
+            event.preventDefault();
+            const cakeName = activeOrderCake ? activeOrderCake.name : 'Glamour Cake';
+            closeOrderModal();
+            event.target.reset();
+            showToast(`Order placed for "${cakeName}"! Our team will call you shortly.`, 'success');
+        }
+
+        function handleCustomInquiry(event) {
+            event.preventDefault();
+            event.target.reset();
+            showToast('Custom cake inquiry received! We will send your LKR quote soon.', 'success');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Custom Non-Blocking Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const borderColor = type === 'error' ? 'border-red-500' : (type === 'info' ? 'border-amber-400' : 'border-emerald-500');
+            const iconHtml = type === 'error' 
+                ? '<i class="fa-solid fa-circle-exclamation text-red-500"></i>' 
+                : (type === 'info' ? '<i class="fa-solid fa-circle-info text-amber-400"></i>' : '<i class="fa-solid fa-circle-check text-emerald-400"></i>');
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-neutral-950/95 backdrop-blur-md border ${borderColor} text-white text-sm shadow-2xl transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `${iconHtml}<span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
